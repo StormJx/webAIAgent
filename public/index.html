@@ -32,8 +32,8 @@
       <div class="stat"><span class="stat__num">100%</span><span class="stat__label">结论附官方链接</span></div>
     </div>
     <div class="hero__actions">
-      <a class="btn" href="https://applink.feishu.cn/client/bot/open?appId=cli_aa0a856b2939dcc2" target="_blank" rel="noopener">添加飞书机器人</a>
-      <a class="btn btn--ghost" href="#demo">先看它怎么答</a>
+      <a class="btn" href="#trial">免费体验 5 条</a>
+      <a class="btn btn--ghost" href="https://applink.feishu.cn/client/bot/open?appId=cli_aa0a856b2939dcc2" target="_blank" rel="noopener">添加飞书机器人</a>
     </div>
   </div>
 </header>
@@ -92,11 +92,56 @@
     </div>
 
     <p class="note">
-      本页只回放已验证问答，输入内容不会发到任何服务。想问自己的问题，请添加飞书机器人后私聊发送。
+      上面是 2026-08-15 的真实回放，输入内容不会发到任何服务。已验收问答可以在下方免费体验；要现查官方文档，请添加飞书机器人。
     </p>
     <p class="cta-inline">
       <a class="btn btn--solid" href="https://applink.feishu.cn/client/bot/open?appId=cli_aa0a856b2939dcc2" target="_blank" rel="noopener">添加飞书机器人</a>
     </p>
+  </div>
+</section>
+
+<!-- ============ 免费体验 ============ -->
+<section id="trial" class="section section--alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>免费体验</h2>
+      <p>不需要登录。每台浏览器可以问 <strong>5 条</strong>，只回答已经验收的问答，并附上官方链接。这里不会现查官网，也不会调用模型。5 条用完后，请到飞书继续。</p>
+    </div>
+
+    <div class="phone phone--trial">
+      <div class="phone__bar">
+        <div class="phone__avatar">文</div>
+        <div class="phone__id">
+          <strong>Meta 文档答疑员</strong>
+          <span>网页体验 · 已验收 FAQ</span>
+        </div>
+        <span class="trial-meter" id="trial-remaining">还可体验 5 条</span>
+      </div>
+      <div class="phone__body" id="trial-chat">
+        <div class="msg msg--bot">
+          <div class="av">文</div>
+          <div class="bubble">
+            <p>你好。这里可以免费问 5 条，不用注册。我只根据已经验收的问答来回答。</p>
+            <p>库里没有的、或要核对最新官方页面的，请到飞书机器人。飞书里才会现查 Meta 文档。</p>
+          </div>
+        </div>
+      </div>
+      <div class="phone__chips" id="trial-suggestions">
+        <button type="button" data-q="模板都有哪些类型">模板有哪些类型？</button>
+        <button type="button" data-q="绿标和企业认证是什么关系">绿标和企业认证？</button>
+        <button type="button" data-q="广告系列和广告组有什么区别">广告怎么分层？</button>
+        <button type="button" data-q="像素怎么创建">像素是什么？</button>
+      </div>
+      <form class="phone__input" id="trial-form" autocomplete="off">
+        <input id="trial-input" type="text" placeholder="例如：怎么创建广告账户" aria-label="免费体验输入框" maxlength="200" />
+        <button id="trial-send" type="submit" aria-label="发送">↑</button>
+      </form>
+      <div class="trial-lock" id="trial-lock" hidden>
+        <p>5 条免费体验已用完。继续提问请到飞书，由 Hermes 用 DeepSeek 现查官方文档后回答。</p>
+        <a class="btn btn--solid" href="https://applink.feishu.cn/client/bot/open?appId=cli_aa0a856b2939dcc2" target="_blank" rel="noopener">打开飞书机器人</a>
+      </div>
+    </div>
+    <p class="note">次数记在这台浏览器里，没有账号，问题也不会上传。以后如果要按账号计算，页面已留出接口，当前没有启用。</p>
   </div>
 </section>
 
@@ -224,7 +269,7 @@
     </div>
     <div class="cards cards--3">
       <div class="card"><h4>Hermes Agent</h4><p>后台答疑引擎，承载岗位定义、检索核验流程与本地 FAQ 知识库。独立配置，与其他 Agent 不共用记忆。</p></div>
-      <div class="card"><h4>飞书机器人</h4><p>唯一使用入口。用户私聊提问，回复直达聊天窗口，只发最终答案，不打印中间过程。</p></div>
+      <div class="card"><h4>飞书机器人</h4><p>完整答疑入口。网页只体验已验收问答；现查官方文档和持续使用都在飞书私聊，只发最终答案。</p></div>
       <div class="card"><h4>Codex / Cursor</h4><p>搭建阶段用于把岗位卡与工作流写成 Agent 定义、接入调试。日常答疑不经过它。</p></div>
     </div>
   </div>
@@ -236,10 +281,10 @@
     <div class="privacy">
       <h2>关于本页</h2>
       <ul>
-        <li><strong>纯静态展示。</strong>页面没有后端服务，也没有任何可调用的接口。</li>
-        <li><strong>不接模型 API。</strong>所有回答是真实会话的录制内容，点击即回放，不会产生任何调用。</li>
+        <li><strong>纯静态页面。</strong>没有后端，免费体验也不上传问题。账号次数接口留了位置，当前是空的，不会发请求。</li>
+        <li><strong>不接模型 API。</strong>回放是真实会话的录制。免费体验只在浏览器里检索已验收问答，不会调用 DeepSeek 或其他模型。</li>
         <li><strong>不含密钥与身份数据。</strong>页面内没有 API Key、App Secret、账号 ID、聊天 ID 或服务器地址。添加按钮使用飞书官方公开协议，不会调用本站接口。</li>
-        <li><strong>不收集访问者信息。</strong>无表单提交、无第三方统计脚本、无 Cookie。</li>
+        <li><strong>不收集访问者信息。</strong>无表单提交、无第三方统计脚本、无 Cookie。5 条次数只写在这台浏览器的本地存储里。</li>
         <li><strong>内容时效。</strong>Meta 官方文档会更新，页面内的结论以录制当时为准，实际以官方原文为准。</li>
       </ul>
     </div>
@@ -257,6 +302,10 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="faq-index.js"></script>
+<script src="faq-match.js"></script>
+<script src="trial-quota.js"></script>
 <script src="app.js"></script>
+<script src="trial.js"></script>
 </body>
 </html>

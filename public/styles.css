@@ -138,7 +138,8 @@ a { color: var(--blue); }
 .msg--user .av { background: #cdd5e4; color: #4a5468; }
 .bubble {
   background: #fff; border-radius: 12px; padding: 12px 14px;
-  max-width: 86%; font-size: 14.5px; box-shadow: 0 1px 2px rgba(16, 19, 26, .06);
+  max-width: 86%; min-width: 0; overflow-wrap: anywhere;
+  font-size: 14.5px; box-shadow: 0 1px 2px rgba(16, 19, 26, .06);
 }
 .msg--user .bubble { background: var(--blue); color: #fff; }
 .bubble p { margin: 0 0 9px; }
@@ -182,6 +183,26 @@ a { color: var(--blue); }
   width: 38px; height: 38px; flex: none; border: 0; border-radius: 50%;
   background: var(--blue); color: #fff; font-size: 17px; cursor: pointer;
 }
+.phone__input button:disabled,
+.phone__input input:disabled { opacity: .55; cursor: not-allowed; }
+
+.phone--trial { max-width: 760px; margin: 0 auto; }
+.phone--trial .phone__body { height: 440px; }
+.trial-meter {
+  margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--blue);
+  background: #eef2fb; border-radius: 999px; padding: 4px 10px;
+}
+.trial-lock {
+  padding: 8px 16px 18px; background: #fff; text-align: center;
+}
+.trial-lock p { font-size: 14px; color: var(--body); margin-bottom: 12px; }
+#trial-suggestions button {
+  font: inherit; font-size: 13px; cursor: pointer;
+  background: #eef2fb; color: #2b3752; border: 1px solid #dde4f4;
+  padding: 7px 13px; border-radius: 999px;
+}
+#trial-suggestions button:hover:not(:disabled) { background: var(--blue); color: #fff; border-color: var(--blue); }
+#trial-suggestions button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* trace */
 .trace {

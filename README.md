@@ -4,15 +4,16 @@
 
 ## 它包含什么
 
-- 首屏主按钮「添加飞书机器人」，导向飞书官方 AppLink
-- 三步添加说明；演示输入框命中回放库则回放，未命中则引导去飞书
+- 首屏可以进入「免费体验 5 条」，也可以添加飞书机器人
+- 三步添加说明；演示输入框命中回放库则回放，未命中则引导去免费体验或飞书
 - 仿飞书聊天窗口的**真实问答回放**（4 组，全部取自 2026-08-15 实际会话原文）
+- **免费体验**：不登录。每台浏览器 5 条，只回答 `faq/verified/` 已验收问答。次数在浏览器本地。账号接口留在 `TRIAL_ACCOUNT_QUOTA_ENDPOINT`，当前不启用、不发请求
 - 能力范围（WhatsApp 文档 + Meta 广告配置）、工作流程、能力边界、运行记录、技术构成、隐私声明
 
 ## 安全设计
 
 - 纯静态 HTML/CSS/JS，**没有后端，没有任何可调用接口**
-- **不接模型 API**：答案是录制内容，点击即回放，不产生调用，他人无法借用额度
+- **不接模型 API**：回放是录制内容。免费体验只在浏览器里检索已验收 FAQ，不上传问题，不调用模型
 - 页面内**不含** API Key、App Secret、用户 open_id、chat_id、会话 ID、本机路径
 - 添加按钮使用飞书官方公开协议 `applink.feishu.cn/client/bot/open`（App ID 是该协议的公开参数，不是密钥）
 - 无表单提交、无第三方统计脚本、无 Cookie
@@ -26,6 +27,10 @@
 | `public/styles.css` | 样式 |
 | `public/app.js` | 对话回放、关键词匹配与飞书引流 |
 | `public/data.js` | 展示用问答数据（真实会话摘录，已脱敏） |
+| `public/faq-index.js` | 免费体验用的已验收 FAQ 索引（由脚本生成） |
+| `public/faq-match.js` | 免费体验的问句匹配 |
+| `public/trial-quota.js` | 每台浏览器 5 条；账号接口留位 |
+| `public/trial.js` | 免费体验对话 |
 | `faq/` | **本地 FAQ 知识库**（运行时真相源；含字段规范与维护规则） |
 | `vercel.json` | 部署配置与安全响应头 |
 
@@ -37,7 +42,7 @@ Agent 可复用的已验证问答在 `faq/verified/`。客户提问须等对方�
 - [`faq/SCHEMA.md`](faq/SCHEMA.md) — 字段定义与验收清单
 - [`faq/_template.yaml`](faq/_template.yaml) — 复制用空白模板
 
-**注意：** 更新知识内容时先改 `faq/`，再按需脱敏同步到 `public/data.js`；不要只改展示页。
+**注意：** 更新知识内容时先改 `faq/`，再按需脱敏同步到 `public/data.js`。免费体验索引用 `python3 scripts/build-faq-index.py` 从 `faq/verified/` 重新生成。
 
 ## 本地预览
 
