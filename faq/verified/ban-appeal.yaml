@@ -47,6 +47,9 @@ answer: |
 
   补充：被限制或停用后往往仍可申诉；但官方写明，**不是所有垃圾信息类违规都能申诉**，有的要等限制期过完。
 
+  ### 先排除不是封号的报错
+  - 接口返回 **131064**：这是模板类目标错带来的发送上限，限制期过了会自动解开。先改类目，不要按封号申诉。见 `template-class-limit`。
+
   ### 「新号怎么就被封」
   - 新号也走同一套规则，看的是**有没有违规行为**，不是「号太新」。
   - **你号上的具体原因**，必须到商业支持主页看违规记录才能定，文档答疑员看不到，请转人工。
@@ -82,6 +85,7 @@ aliases:
 related_ids:
   - refund-handoff
   - business-app-account-ban
+  - template-class-limit
 notes: "已按通俗表达规范改写。仅覆盖 Platform；App 见 business-app-account-ban。对齐展示页 data.js id=ban。"
 
 meta:

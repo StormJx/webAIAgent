@@ -1,0 +1,79 @@
+id: template-class-limit
+status: verified
+source: manual
+origin: official_docs
+knowledge_type: official
+customer_confirmed: n/a
+created_at: 2026-12-06
+verified_at: 2026-12-06
+verified_by: Jay
+
+question: "发消息报 131064，是不是封号了"
+question_patterns:
+  - "发消息报 131064，是不是封号了"
+  - "template classification violations"
+  - "实用模板被改成营销"
+  - "类目乱标被限制"
+  - "模板分类违规发不出去"
+keywords:
+  - "131064"
+  - 模板分类
+  - 类目
+  - 乱标
+  - utility
+  - marketing
+  - 发送限制
+
+conclusion: "131064 不是封号。官方的意思是：因为模板类目标错，这个账户暂时打到了发送上限。模板消息和免模板直发都会失败。限制期过了会自动解开，先改类目，不要先走封号申诉。"
+
+answer: |
+  **一句话：看到 131064，先查模板是不是把营销内容标成了实用，不是先申诉封号。**
+
+  ### 这是啥
+  官方错误码 **131064** 写的是：账户因为模板分类违规，达到了发送上限，所以这条没发出去。模板消息和 Direct Send（不预先建模板的直发）都算在内。官方写明限制会在执行期结束后自动解开。
+
+  ### 怎么处理
+  1. 在 WhatsApp Manager 里看模板的实际类别，不要只看你提交时选的那一个。
+  2. 带促销、内容说不清的，应按营销，不要标成实用。
+  3. 改对之后等限制期结束。官方没有写「申诉就能马上恢复」。
+  4. 如果报的不是 131064，而是整号不能发、要去商业支持主页申请复核，那是另一套政策处罚，见封号那条。
+
+  ### 类目反复标错时，官方还可能这样加码
+  一直把营销模板标成实用，可能逐级加重（以模板分类说明为准）：
+  - 先书面警告，之后实用改营销可以不再提前通知；
+  - 再限制实用消息在 24 小时里的发送量，营销和验证码不受这一档影响，至少 7 天，类目质量变好才解除；
+  - 再严重时，这个账户上已通过的实用模板会被改成营销，并且一段时间不能新建实用模板（一般 7 天，再犯 30 天）。
+
+  ### 官方说明
+  - [错误码 131064](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes)
+  - [模板怎么分类](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization)
+
+  ### 容易踩的坑
+  - 把它当成封号去点 Request Review，对不上这个错误码。
+  - 只改一条模板，账户上其他标错的还在，限制可能继续。
+  - 「是不是我这条模板害的」要看该账户的模板列表，聊天里不能下结论，转人工。
+
+sources:
+  - type: official
+    title: "Error codes 131064"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes"
+    verified_at: 2026-12-06
+  - type: official
+    title: "Template categorization"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization"
+    verified_at: 2026-12-06
+
+scope: mixed
+handoff_note: "131064 的含义和类目限制阶梯可答；某一个账户到底是哪条模板触发的，必须看后台，转人工。"
+
+corpus: meta_developer_docs
+product: business_platform
+
+aliases:
+  "131064": "messaging limit due to template classification violations"
+
+related_ids:
+  - template-categories
+  - ban-appeal
+  - marketing-cloud-api-sunset
+notes: "2026-12-06 对照错误码页与模板分类页。不把 131064 写成封号申诉流程。"

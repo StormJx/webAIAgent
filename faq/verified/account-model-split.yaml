@@ -1,0 +1,85 @@
+id: account-model-split
+status: verified
+source: manual
+origin: official_docs
+knowledge_type: official
+customer_confirmed: n/a
+created_at: 2026-12-06
+verified_at: 2026-12-06
+verified_by: Jay
+
+question: "WhatsApp 商业账户怎么分成号码和模板两套了"
+question_patterns:
+  - "WhatsApp 商业账户怎么分成号码和模板两套了"
+  - "WABA 找不到了"
+  - "后台变成 WhatsApp Accounts 和 Messaging Accounts"
+  - "模板和号码不在一个账户里"
+  - "两步验证页面没了"
+  - "号码还能不能迁移到另一家"
+keywords:
+  - WABA
+  - WAAC
+  - 消息账号
+  - messaging account
+  - 账户模型
+  - 两步验证
+  - 号码迁移
+
+conclusion: "原来的一个 WhatsApp 商业账户，官方拆成两层：号码在「WhatsApp 账号」里，模板和账单在「消息账号」里。2026 年 9 月 23 日起分批切换，到 10 月中旬覆盖全部商家。号码 ID 和原来的账户 ID 暂时还能用。"
+
+answer: |
+  **一句话：号码和模板分开了。找不到原来的「一个 WABA」，先看商务套件里是不是已经变成两个页签。**
+
+  ### 这是啥
+  官方把原来捆在一起的 WhatsApp 商业账户拆开：
+  - **WhatsApp 账号**：放电话号码。用户聊天列表里看到的还是这一个号码。
+  - **消息账号**：放消息模板、付款和账单。你原来的商业账户 ID 会变成这个消息账号的 ID，不是作废。
+
+  切换从 **2026-09-23** 分批开始，官方写明到 **2026 年 10 月中旬**覆盖全部商家。还没轮到的商家，后台仍是旧的单账户界面。
+
+  ### 排查时先看哪里
+  1. 打开 Meta 商务套件，看是一个 WhatsApp 账户页，还是已经分成 **WhatsApp Accounts（号码）** 和 **Messaging Accounts（模板 / 账单）**。
+  2. 模板建在哪一个消息账号里，就只能在那个账号里用。换了合作方或新开一个消息账号，模板不会自动跟过去，要在新账号里再建或按官方的模板迁移来复制。复制后质量分和发送额度会回到起点。
+  3. 一个号码可以同时挂几家合作方，每家有自己的消息账号和账单。用户侧仍是同一个联系人。
+  4. 想换服务商时，**不要再按「把号码迁走」理解**。新模型是把 WhatsApp 账号共享给新的一方，对话不会因此中断。号码不能换到另一个商务资产组合。
+
+  ### 两步验证页不见了
+  符合条件的 Cloud API 号码，官方正在取消号码上的 6 位两步验证 PIN。页签没了，表示已经切到新规则，不是后台坏了。WhatsApp App 里用户自己的两步验证不受影响。
+
+  ### 对接接口的人
+  多个消息账号挂在同一个号码上时，发消息要带 `messaging_account_id`。旧参数 `paid_messaging_account_id` 要用到 **2026-12-31**，之后官方计划在后续接口版本里去掉。两个都传时，以新参数为准。
+
+  ### 官方说明
+  - [WhatsApp 商业账户更新](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution)
+  - [怎么管理消息账号](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/)
+
+  ### 容易踩的坑
+  - 账单找不到：去消息账号，不要只在号码那一页翻。
+  - 「我这家切了没有、模板在哪个 ID 上」要对着具体后台看，聊天里判断不了，转人工。
+  - 这和广告账户、WhatsApp 绿标不是同一套拆分。
+
+sources:
+  - type: official
+    title: "Updates to WhatsApp Business accounts"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution"
+    verified_at: 2026-12-06
+  - type: official
+    title: "Managing messaging accounts"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/"
+    verified_at: 2026-12-06
+
+scope: mixed
+handoff_note: "账户结构、页签和 PIN 变化可答；某一个商家是否已切换、模板落在哪个消息账号，必须看后台，转人工。"
+
+corpus: meta_developer_docs
+product: business_platform
+
+aliases:
+  WABA: "Messaging account（原商业账户 ID 继续表示消息账号）"
+  WAAC: "WhatsApp account（放号码）"
+  消息账号: "Messaging account"
+
+related_ids:
+  - template-categories
+  - ban-appeal
+notes: "2026-12-06 对照账户模型文档。分批切换窗口为 2026-09-23 至 2026-10 月中旬。不写 Phase 3（2028）接口替换细节。"

@@ -1,0 +1,81 @@
+id: marketing-cloud-api-sunset
+status: verified
+source: manual
+origin: official_docs
+knowledge_type: official
+customer_confirmed: n/a
+created_at: 2026-12-06
+verified_at: 2026-12-06
+verified_by: Jay
+
+question: "营销模板以后是不是不能用原来的 Cloud API 发了"
+question_patterns:
+  - "营销模板以后是不是不能用原来的 Cloud API 发了"
+  - "Marketing Messages API 什么时候必须换"
+  - "实用被改成营销之后发不出去"
+  - "Cloud API 营销消息停用"
+  - "营销模板以后不能用 Cloud API"
+keywords:
+  - 营销消息
+  - 营销模板
+  - Marketing Messages API
+  - Cloud API
+  - 停用
+  - 改分类
+  - marketing_messages
+
+conclusion: "只有营销模板要换到 Marketing Messages API。实用、验证码和客服窗口里的服务消息仍走原来的 Cloud API。已有消息账号可以发到 2027-10-13；2027-04-13 及之后新建的消息账号，不能再用 Cloud API 发营销。"
+
+answer: |
+  **一句话：促销类模板要改走营销消息接口；订单通知和验证码不用为这件事改接口。**
+
+  ### 时间（官方总览）
+  - **2027-04-13** 起，这一天及之后新建的消息账号，不能再用 Cloud API 发营销模板，要改用 Marketing Messages API。这天之前就有的消息账号，还可以继续用 Cloud API 发到下一档日期。
+  - **2027-10-13** 起，Cloud API 全面停止营销消息。再拿 Cloud API 发营销会报错。
+
+  ### 什么不用改
+  服务消息、验证码、实用模板继续用 Cloud API。换接口不是把整个 WhatsApp 发送都迁走。
+
+  ### 现在就要注意的一点
+  你当初按「实用」提交、后来被官方改成「营销」的模板，要按营销来发送，走到 Marketing Messages API。不要还用旧的 Cloud API 地址发这条。对接方应认模板**现在的类别**，不是提交时的类别。
+
+  ### 官方给的准备步骤
+  1. 接受 Marketing Messages API 的条款。
+  2. 确认营销发送已经打到这个接口，而不是 Cloud API 的普通发消息地址。
+  3. 把被改成营销的流量单独检查一遍。
+
+  号码和已经审核通过的营销模板可以继续用，不必为了换接口重新买号。
+
+  ### 官方说明
+  - [Marketing Messages API 总览](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview)
+  - [停用说明（2026-10-21）](https://developers.facebook.com/blog/post/2026/10/21/sunsetting-marketing-messages-on-the-cloud-api/)
+
+  ### 容易踩的坑
+  - 把「Cloud API 停营销」理解成「Cloud API 全部停用」。验证码和实用不在这次停用里。
+  - 只记 2027-10-13，漏了 2027-04-13 之后新开的消息账号已经不能用 Cloud API 发营销。
+  - 具体某条模板现在算不算营销，要看后台类别，聊天里不能代判。
+
+sources:
+  - type: official
+    title: "Marketing Messages API overview"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview"
+    verified_at: 2026-12-06
+  - type: official
+    title: "Sunsetting marketing messages on the Cloud API"
+    url: "https://developers.facebook.com/blog/post/2026/10/21/sunsetting-marketing-messages-on-the-cloud-api/"
+    verified_at: 2026-12-06
+
+scope: doc_question
+handoff_note: ""
+
+corpus: meta_developer_docs
+product: business_platform
+
+aliases:
+  MM API: "Marketing Messages API for WhatsApp"
+  营销接口: "Marketing Messages API for WhatsApp"
+
+related_ids:
+  - template-categories
+  - template-class-limit
+notes: "2026-12-06 对照 MM API 总览时间表。不写接口字段和示例请求。"

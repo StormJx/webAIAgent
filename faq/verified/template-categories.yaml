@@ -50,6 +50,8 @@ answer: |
   - **类别不同，价钱不同**——选错可能更贵。
   - **实用模板里塞促销，系统可能直接改成营销**（官方要求）。自 2025-04-09 起，你交的是实用、系统认为该是营销时，可能直接按营销通过，60 天内可申请复核。
   - 标题、正文、按钮这些「零件」，和「营销/实用/认证」不是一回事，别混着问。
+  - 营销模板用 Cloud API 发送有停用时间：2027-04-13 起新建的消息账号就不能再用 Cloud API 发营销，2027-10-13 起全部停。实用和验证码不在这次停用里。见 `marketing-cloud-api-sunset`。
+  - 报错 **131064** 是类目违规导致的发送上限，不是封号。见 `template-class-limit`。
 
 sources:
   - title: "templates/overview"
@@ -76,8 +78,10 @@ aliases:
   实用模板: "Utility template"
   认证模板: "Authentication template"
 
-related_ids: []
-notes: "已按通俗表达规范改写。内容对齐 2026-08-15 会话与展示页 data.js id=templates。"
+related_ids:
+  - marketing-cloud-api-sunset
+  - template-class-limit
+notes: "2026-12-06 补了营销接口停用和 131064 的交叉提示，三大类结论未改。"
 
 meta:
   at: "20:15"

@@ -230,8 +230,11 @@ Agent 答完一轮后，**默认只写 `pending/`**，不得直接标 `verified`
 | `oba-vs-bv` | OBA 与企业认证 BV | doc_question | verified |
 | `ban-appeal` | Platform 封号机制与申诉（含转人工） | mixed | verified |
 | `refund-handoff` | 退款/补偿诉求 | handoff | verified |
+| `account-model-split` | 号码账号与消息账号拆分 | mixed | verified |
+| `template-class-limit` | 错误码 131064（类目违规发送上限） | mixed | verified |
+| `marketing-cloud-api-sunset` | Cloud API 营销消息停用时间 | doc_question | verified |
 
-以上四条整理自 2026-08-15 飞书真实会话，并与展示页回放对齐。
+前四条整理自 2026-08-15 飞书真实会话，并与展示页回放对齐。后三条是 2026-12-06 对照官方 changelog / 账户模型 / Marketing Messages API 总览后补的排查条目。
 
 ### Business 应用 / Help Center（`corpus: whatsapp_help`）
 

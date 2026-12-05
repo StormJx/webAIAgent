@@ -1,6 +1,51 @@
 // 由 scripts/build-faq-index.py 从 faq/verified 生成，不要手改。
 window.FAQ_INDEX = [
   {
+    "id": "account-model-split",
+    "question": "WhatsApp 商业账户怎么分成号码和模板两套了",
+    "conclusion": "原来的一个 WhatsApp 商业账户，官方拆成两层：号码在「WhatsApp 账号」里，模板和账单在「消息账号」里。2026 年 9 月 23 日起分批切换，到 10 月中旬覆盖全部商家。号码 ID 和原来的账户 ID 暂时还能用。",
+    "answer": "**一句话：号码和模板分开了。找不到原来的「一个 WABA」，先看商务套件里是不是已经变成两个页签。**\n\n### 这是啥\n官方把原来捆在一起的 WhatsApp 商业账户拆开：\n- **WhatsApp 账号**：放电话号码。用户聊天列表里看到的还是这一个号码。\n- **消息账号**：放消息模板、付款和账单。你原来的商业账户 ID 会变成这个消息账号的 ID，不是作废。\n\n切换从 **2026-09-23** 分批开始，官方写明到 **2026 年 10 月中旬**覆盖全部商家。还没轮到的商家，后台仍是旧的单账户界面。\n\n### 排查时先看哪里\n1. 打开 Meta 商务套件，看是一个 WhatsApp 账户页，还是已经分成 **WhatsApp Accounts（号码）** 和 **Messaging Accounts（模板 / 账单）**。\n2. 模板建在哪一个消息账号里，就只能在那个账号里用。换了合作方或新开一个消息账号，模板不会自动跟过去，要在新账号里再建或按官方的模板迁移来复制。复制后质量分和发送额度会回到起点。\n3. 一个号码可以同时挂几家合作方，每家有自己的消息账号和账单。用户侧仍是同一个联系人。\n4. 想换服务商时，**不要再按「把号码迁走」理解**。新模型是把 WhatsApp 账号共享给新的一方，对话不会因此中断。号码不能换到另一个商务资产组合。\n\n### 两步验证页不见了\n符合条件的 Cloud API 号码，官方正在取消号码上的 6 位两步验证 PIN。页签没了，表示已经切到新规则，不是后台坏了。WhatsApp App 里用户自己的两步验证不受影响。\n\n### 对接接口的人\n多个消息账号挂在同一个号码上时，发消息要带 `messaging_account_id`。旧参数 `paid_messaging_account_id` 要用到 **2026-12-31**，之后官方计划在后续接口版本里去掉。两个都传时，以新参数为准。\n\n### 官方说明\n- [WhatsApp 商业账户更新](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution)\n- [怎么管理消息账号](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/)\n\n### 容易踩的坑\n- 账单找不到：去消息账号，不要只在号码那一页翻。\n- 「我这家切了没有、模板在哪个 ID 上」要对着具体后台看，聊天里判断不了，转人工。\n- 这和广告账户、WhatsApp 绿标不是同一套拆分。\n",
+    "keywords": [
+      "WABA",
+      "WAAC",
+      "消息账号",
+      "messaging account",
+      "账户模型",
+      "两步验证",
+      "号码迁移"
+    ],
+    "questionPatterns": [
+      "WhatsApp 商业账户怎么分成号码和模板两套了",
+      "WABA 找不到了",
+      "后台变成 WhatsApp Accounts 和 Messaging Accounts",
+      "模板和号码不在一个账户里",
+      "两步验证页面没了",
+      "号码还能不能迁移到另一家"
+    ],
+    "aliasKeys": [
+      "WABA",
+      "WAAC",
+      "消息账号"
+    ],
+    "aliasValues": [
+      "Messaging account（原商业账户 ID 继续表示消息账号）",
+      "WhatsApp account（放号码）",
+      "Messaging account"
+    ],
+    "scope": "mixed",
+    "product": "business_platform",
+    "sources": [
+      {
+        "title": "Updates to WhatsApp Business accounts",
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution"
+      },
+      {
+        "title": "Managing messaging accounts",
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/"
+      }
+    ]
+  },
+  {
     "id": "ads-account-restrictions",
     "question": "广告账户或商务资产出现限制时，官方让你去哪看",
     "conclusion": "先让客户打开广告管理工具和商务套件安全中心，看提示的是哪一种限制。官方能讲常见限制类型；「为什么偏偏是你这个户、能不能当天解开」聊天里判断不了，要转人工。",
@@ -431,7 +476,7 @@ window.FAQ_INDEX = [
     "id": "ban-appeal",
     "question": "为什么老被封号，我新创建的账号怎么就会被封号限制，我该如何申诉",
     "conclusion": "官方能讲清「一般为什么会被限制」和「后台怎么点申诉」；但讲不清「为什么偏偏是你的号」——那要看你账号里的违规记录，需要人工查。新号和老号规则一样，不是因为新才封。",
-    "answer": "**先分清：下面说的是平台版（接系统 / 商业账户后台）的封禁，不是手机商务版 App 里那套按钮。**\n\n**一句话：规则和申诉步骤可以按文档讲；「你这个号到底踩了哪条」我看不到后台，要转人工。**\n\n### 一般为什么会被限制（官方机制）\n反复违反商务消息政策、电商政策或商业条款时，处罚会一级级加重，例如：\n1. 先警告；\n2. 再犯（滥发、模板类目乱标、高风险品类等）→ 短则禁发模板几天，再重则禁发所有消息，直至**锁号**（只能靠申诉）、多次不改可能永久停用；\n3. 严重危害用户的行为 → 可能直接下架；\n4. 用户投诉太多，也可能被限制或下架。\n\n### 怎么在后台申诉\n1. 登录 Meta 商业套件 / 商务管理平台，打开 **商业支持主页（Business Support Home）**。\n2. 选中相关的 WhatsApp 商业账户。\n3. 在违规列表里点对应项 → **申请复核（Request Review）**。\n4. 按提示补充证据后提交。\n\n补充：被限制或停用后往往仍可申诉；但官方写明，**不是所有垃圾信息类违规都能申诉**，有的要等限制期过完。\n\n### 「新号怎么就被封」\n- 新号也走同一套规则，看的是**有没有违规行为**，不是「号太新」。\n- **你号上的具体原因**，必须到商业支持主页看违规记录才能定，文档答疑员看不到，请转人工。\n\n### 官方说明\n- [政策怎么执行](https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement)\n- [违规类型](https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement-violations)\n- [支持与申诉入口](https://developers.facebook.com/documentation/business-messaging/whatsapp/support)\n\n### 若你用的是手机商务版 App\n- 申诉入口在 App 里的「申请复核」，见另一条 FAQ，不要和上面后台步骤混用。\n",
+    "answer": "**先分清：下面说的是平台版（接系统 / 商业账户后台）的封禁，不是手机商务版 App 里那套按钮。**\n\n**一句话：规则和申诉步骤可以按文档讲；「你这个号到底踩了哪条」我看不到后台，要转人工。**\n\n### 一般为什么会被限制（官方机制）\n反复违反商务消息政策、电商政策或商业条款时，处罚会一级级加重，例如：\n1. 先警告；\n2. 再犯（滥发、模板类目乱标、高风险品类等）→ 短则禁发模板几天，再重则禁发所有消息，直至**锁号**（只能靠申诉）、多次不改可能永久停用；\n3. 严重危害用户的行为 → 可能直接下架；\n4. 用户投诉太多，也可能被限制或下架。\n\n### 怎么在后台申诉\n1. 登录 Meta 商业套件 / 商务管理平台，打开 **商业支持主页（Business Support Home）**。\n2. 选中相关的 WhatsApp 商业账户。\n3. 在违规列表里点对应项 → **申请复核（Request Review）**。\n4. 按提示补充证据后提交。\n\n补充：被限制或停用后往往仍可申诉；但官方写明，**不是所有垃圾信息类违规都能申诉**，有的要等限制期过完。\n\n### 先排除不是封号的报错\n- 接口返回 **131064**：这是模板类目标错带来的发送上限，限制期过了会自动解开。先改类目，不要按封号申诉。见 `template-class-limit`。\n\n### 「新号怎么就被封」\n- 新号也走同一套规则，看的是**有没有违规行为**，不是「号太新」。\n- **你号上的具体原因**，必须到商业支持主页看违规记录才能定，文档答疑员看不到，请转人工。\n\n### 官方说明\n- [政策怎么执行](https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement)\n- [违规类型](https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement-violations)\n- [支持与申诉入口](https://developers.facebook.com/documentation/business-messaging/whatsapp/support)\n\n### 若你用的是手机商务版 App\n- 申诉入口在 App 里的「申请复核」，见另一条 FAQ，不要和上面后台步骤混用。\n",
     "keywords": [
       "封号",
       "申诉",
@@ -756,6 +801,48 @@ window.FAQ_INDEX = [
     ]
   },
   {
+    "id": "marketing-cloud-api-sunset",
+    "question": "营销模板以后是不是不能用原来的 Cloud API 发了",
+    "conclusion": "只有营销模板要换到 Marketing Messages API。实用、验证码和客服窗口里的服务消息仍走原来的 Cloud API。已有消息账号可以发到 2027-10-13；2027-04-13 及之后新建的消息账号，不能再用 Cloud API 发营销。",
+    "answer": "**一句话：促销类模板要改走营销消息接口；订单通知和验证码不用为这件事改接口。**\n\n### 时间（官方总览）\n- **2027-04-13** 起，这一天及之后新建的消息账号，不能再用 Cloud API 发营销模板，要改用 Marketing Messages API。这天之前就有的消息账号，还可以继续用 Cloud API 发到下一档日期。\n- **2027-10-13** 起，Cloud API 全面停止营销消息。再拿 Cloud API 发营销会报错。\n\n### 什么不用改\n服务消息、验证码、实用模板继续用 Cloud API。换接口不是把整个 WhatsApp 发送都迁走。\n\n### 现在就要注意的一点\n你当初按「实用」提交、后来被官方改成「营销」的模板，要按营销来发送，走到 Marketing Messages API。不要还用旧的 Cloud API 地址发这条。对接方应认模板**现在的类别**，不是提交时的类别。\n\n### 官方给的准备步骤\n1. 接受 Marketing Messages API 的条款。\n2. 确认营销发送已经打到这个接口，而不是 Cloud API 的普通发消息地址。\n3. 把被改成营销的流量单独检查一遍。\n\n号码和已经审核通过的营销模板可以继续用，不必为了换接口重新买号。\n\n### 官方说明\n- [Marketing Messages API 总览](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview)\n- [停用说明（2026-10-21）](https://developers.facebook.com/blog/post/2026/10/21/sunsetting-marketing-messages-on-the-cloud-api/)\n\n### 容易踩的坑\n- 把「Cloud API 停营销」理解成「Cloud API 全部停用」。验证码和实用不在这次停用里。\n- 只记 2027-10-13，漏了 2027-04-13 之后新开的消息账号已经不能用 Cloud API 发营销。\n- 具体某条模板现在算不算营销，要看后台类别，聊天里不能代判。\n",
+    "keywords": [
+      "营销消息",
+      "营销模板",
+      "Marketing Messages API",
+      "Cloud API",
+      "停用",
+      "改分类",
+      "marketing_messages"
+    ],
+    "questionPatterns": [
+      "营销模板以后是不是不能用原来的 Cloud API 发了",
+      "Marketing Messages API 什么时候必须换",
+      "实用被改成营销之后发不出去",
+      "Cloud API 营销消息停用",
+      "营销模板以后不能用 Cloud API"
+    ],
+    "aliasKeys": [
+      "MM API",
+      "营销接口"
+    ],
+    "aliasValues": [
+      "Marketing Messages API for WhatsApp",
+      "Marketing Messages API for WhatsApp"
+    ],
+    "scope": "doc_question",
+    "product": "business_platform",
+    "sources": [
+      {
+        "title": "Marketing Messages API overview",
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview"
+      },
+      {
+        "title": "Sunsetting marketing messages on the Cloud API",
+        "url": "https://developers.facebook.com/blog/post/2026/10/21/sunsetting-marketing-messages-on-the-cloud-api/"
+      }
+    ]
+  },
+  {
     "id": "oba-vs-bv",
     "question": "请告诉我 OBA 是什么，跟企业认证 BV 有什么关系",
     "conclusion": "大家说的「绿标」，官方叫官方商业账号，名字旁边会有一个蓝色对勾。企业认证是先证明「公司是真的」；认证通过不会自动给绿标，还要再单独申请。",
@@ -834,7 +921,7 @@ window.FAQ_INDEX = [
     "id": "template-categories",
     "question": "模板都有哪些类型",
     "conclusion": "平台版发「模板消息」时，官方只认三大类：营销、实用、验证码。建模板时必须选一类；选错会影响能不能过审，也会影响收费。",
-    "answer": "**一句话：模板就三种——促销用的、办事通知用的、发验证码用的。建的时候必须选对。**\n\n### 三种分别干什么\n1. **营销（Marketing）**  \n   推活动、优惠、拉新、提醒客户别忘了你。最灵活。  \n   注意：一条消息里既有「订单更新」又夹带促销，或内容说不清，官方也会算成营销。\n2. **实用（Utility）**  \n   多半是客户先有动作之后才发：下单确认、物流、账户提醒、安全提醒等。  \n   硬规矩：**不能带促销**；内容要跟订单／账户／交易相关，或对用户是必要的。\n3. **认证（Authentication）**  \n   **只有这类能发验证码 / 一次性密码**（官方要求）。限制最严：固定话术，一般不能塞链接、图片、表情，可变内容也很短。\n\n### 官方说明\n- [模板总览](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)\n- [怎么分类](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization)\n- [认证模板](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-templates)\n- [实用模板](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-templates)\n\n### 容易踩的坑\n- **类别不同，价钱不同**——选错可能更贵。\n- **实用模板里塞促销，系统可能直接改成营销**（官方要求）。自 2025-04-09 起，你交的是实用、系统认为该是营销时，可能直接按营销通过，60 天内可申请复核。\n- 标题、正文、按钮这些「零件」，和「营销/实用/认证」不是一回事，别混着问。\n",
+    "answer": "**一句话：模板就三种——促销用的、办事通知用的、发验证码用的。建的时候必须选对。**\n\n### 三种分别干什么\n1. **营销（Marketing）**  \n   推活动、优惠、拉新、提醒客户别忘了你。最灵活。  \n   注意：一条消息里既有「订单更新」又夹带促销，或内容说不清，官方也会算成营销。\n2. **实用（Utility）**  \n   多半是客户先有动作之后才发：下单确认、物流、账户提醒、安全提醒等。  \n   硬规矩：**不能带促销**；内容要跟订单／账户／交易相关，或对用户是必要的。\n3. **认证（Authentication）**  \n   **只有这类能发验证码 / 一次性密码**（官方要求）。限制最严：固定话术，一般不能塞链接、图片、表情，可变内容也很短。\n\n### 官方说明\n- [模板总览](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)\n- [怎么分类](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization)\n- [认证模板](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-templates)\n- [实用模板](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-templates)\n\n### 容易踩的坑\n- **类别不同，价钱不同**——选错可能更贵。\n- **实用模板里塞促销，系统可能直接改成营销**（官方要求）。自 2025-04-09 起，你交的是实用、系统认为该是营销时，可能直接按营销通过，60 天内可申请复核。\n- 标题、正文、按钮这些「零件」，和「营销/实用/认证」不是一回事，别混着问。\n- 营销模板用 Cloud API 发送有停用时间：2027-04-13 起新建的消息账号就不能再用 Cloud API 发营销，2027-10-13 起全部停。实用和验证码不在这次停用里。见 `marketing-cloud-api-sunset`。\n- 报错 **131064** 是类目违规导致的发送上限，不是封号。见 `template-class-limit`。\n",
     "keywords": [
       "模板",
       "template",
@@ -880,6 +967,46 @@ window.FAQ_INDEX = [
       {
         "title": "utility-templates",
         "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-templates"
+      }
+    ]
+  },
+  {
+    "id": "template-class-limit",
+    "question": "发消息报 131064，是不是封号了",
+    "conclusion": "131064 不是封号。官方的意思是：因为模板类目标错，这个账户暂时打到了发送上限。模板消息和免模板直发都会失败。限制期过了会自动解开，先改类目，不要先走封号申诉。",
+    "answer": "**一句话：看到 131064，先查模板是不是把营销内容标成了实用，不是先申诉封号。**\n\n### 这是啥\n官方错误码 **131064** 写的是：账户因为模板分类违规，达到了发送上限，所以这条没发出去。模板消息和 Direct Send（不预先建模板的直发）都算在内。官方写明限制会在执行期结束后自动解开。\n\n### 怎么处理\n1. 在 WhatsApp Manager 里看模板的实际类别，不要只看你提交时选的那一个。\n2. 带促销、内容说不清的，应按营销，不要标成实用。\n3. 改对之后等限制期结束。官方没有写「申诉就能马上恢复」。\n4. 如果报的不是 131064，而是整号不能发、要去商业支持主页申请复核，那是另一套政策处罚，见封号那条。\n\n### 类目反复标错时，官方还可能这样加码\n一直把营销模板标成实用，可能逐级加重（以模板分类说明为准）：\n- 先书面警告，之后实用改营销可以不再提前通知；\n- 再限制实用消息在 24 小时里的发送量，营销和验证码不受这一档影响，至少 7 天，类目质量变好才解除；\n- 再严重时，这个账户上已通过的实用模板会被改成营销，并且一段时间不能新建实用模板（一般 7 天，再犯 30 天）。\n\n### 官方说明\n- [错误码 131064](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes)\n- [模板怎么分类](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization)\n\n### 容易踩的坑\n- 把它当成封号去点 Request Review，对不上这个错误码。\n- 只改一条模板，账户上其他标错的还在，限制可能继续。\n- 「是不是我这条模板害的」要看该账户的模板列表，聊天里不能下结论，转人工。\n",
+    "keywords": [
+      "131064",
+      "模板分类",
+      "类目",
+      "乱标",
+      "utility",
+      "marketing",
+      "发送限制"
+    ],
+    "questionPatterns": [
+      "发消息报 131064，是不是封号了",
+      "template classification violations",
+      "实用模板被改成营销",
+      "类目乱标被限制",
+      "模板分类违规发不出去"
+    ],
+    "aliasKeys": [
+      "131064"
+    ],
+    "aliasValues": [
+      "messaging limit due to template classification violations"
+    ],
+    "scope": "mixed",
+    "product": "business_platform",
+    "sources": [
+      {
+        "title": "Error codes 131064",
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes"
+      },
+      {
+        "title": "Template categorization",
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization"
       }
     ]
   }
