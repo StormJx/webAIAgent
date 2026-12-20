@@ -1,5 +1,7 @@
 # Meta 文档答疑员 · 公开展示页
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 **[Live demo](https://web-ai-agent.vercel.app/)** · 仓库：[`StormJx/webAIAgent`](https://github.com/StormJx/webAIAgent)
 
 这是「Meta 文档答疑员」的静态展示站，不是答疑引擎本身。  
@@ -71,3 +73,11 @@ vercel --prod
 
 增删展示问答：编辑 `public/data.js`。改文案：编辑 `public/index.html`。  
 写入 `data.js` 前确认答案不含账号 ID、聊天 ID、内部路径或任何凭证。
+
+## 许可证
+
+本仓库自有代码和文档采用 [MITNC-1.0](LICENSE)，SPDX 标识为 `LicenseRef-MITNC-1.0`。这是带来源可用条款的许可，不是 OSI 定义下的开源许可。
+
+第三方依赖 `ws` 仍使用 MIT，声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。Meta 官方文档原文仍归 Meta 所有。
+
+展示站通过 `public/robots.txt` 限制 Anthropic 相关爬虫。`robots.txt` 不会约束 GitHub 仓库页面本身。

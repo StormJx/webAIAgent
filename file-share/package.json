@@ -1,0 +1,16 @@
+{
+  "name": "lan-file-share",
+  "private": true,
+  "type": "module",
+  "description": "同一 WiFi 下，用浏览器在手机和电脑之间互传文件。无需登录。",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
