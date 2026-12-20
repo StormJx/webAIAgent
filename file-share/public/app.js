@@ -2,6 +2,7 @@
   "use strict";
 
   const MAX_FILE_BYTES = 200 * 1024 * 1024;
+  const MAX_TEXT_CHARS = 20000;
   const CHUNK_SIZE = 16 * 1024;
   const BUFFER_HIGH = 1024 * 1024;
   const NAME_KEY = "lan-file-share-name";
@@ -14,6 +15,10 @@
   const fileInput = document.getElementById("fileInput");
   const targetHint = document.getElementById("targetHint");
   const transferList = document.getElementById("transferList");
+  const textForm = document.getElementById("textForm");
+  const textInput = document.getElementById("textInput");
+  const textHint = document.getElementById("textHint");
+  const textList = document.getElementById("textList");
   const roomForm = document.getElementById("roomForm");
   const roomInput = document.getElementById("roomInput");
   const leaveRoomBtn = document.getElementById("leaveRoom");
@@ -94,7 +99,7 @@
       return;
     }
 
-    peerHint.textContent = "点选一台设备，再发送文件。";
+    peerHint.textContent = "点选一台设备，再发送文件或文字。";
     if (state.ws && state.ws.readyState === WebSocket.OPEN) {
       setConn("已连接，发现 " + state.peers.length + " 台设备", "ok");
     }
@@ -239,6 +244,11 @@
           return;
         }
 
+        if (message.t === "text") {
+          showReceivedText(peerId, message);
+          return;
+        }
+
         if (message.t === "done" && incoming.meta && incoming.meta.id === message.id) {
           const blob = new Blob(incoming.chunks, { type: incoming.meta.mime || "application/octet-stream" });
           downloadBlob(blob, incoming.meta.name);
@@ -257,6 +267,45 @@
         status: "接收中 " + formatSize(incoming.received),
       });
     }
+  }
+
+  function showReceivedText(peerId, message) {
+    const text = String(message.text || "");
+    if (!text) return;
+    const item = document.createElement("li");
+    item.className = "text-item";
+    item.innerHTML =
+      '<div class="text-item__row"><small></small><button type="button" class="ghost">复制</button></div><p></p>';
+    item.querySelector("small").textContent = "来自 " + (peerById(peerId)?.name || "对方");
+    item.querySelector("p").textContent = text;
+    item.querySelector("button").addEventListener("click", async () => {
+      const button = item.querySelector("button");
+      try {
+        await copyText(text);
+        button.textContent = "已复制";
+        setTimeout(() => { button.textContent = "复制"; }, 1500);
+      } catch {
+        button.textContent = "请手动复制";
+      }
+    });
+    textList.prepend(item);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    if (!ok) throw new Error("copy failed");
   }
 
   function askReceive(peerId, meta) {
@@ -439,6 +488,34 @@
     return getConnection(peerId);
   }
 
+  async function sendText() {
+    const peer = peerById(state.selectedId);
+    const text = textInput.value.replace(/\s+$/g, "");
+    if (!peer) {
+      textHint.textContent = "请先点选一台接收设备";
+      return;
+    }
+    if (!text.trim()) {
+      textHint.textContent = "请先输入要发送的文字";
+      return;
+    }
+    if (text.length > MAX_TEXT_CHARS) {
+      textHint.textContent = "文字太长了，请缩短后再发";
+      return;
+    }
+
+    const conn = getConnection(peer.id);
+    conn.queue = conn.queue.then(async () => {
+      const channel = await ensureChannel(peer.id);
+      channel.send(JSON.stringify({ t: "text", id: makeId(), text }));
+      textHint.textContent = "已发送给 " + peer.name;
+      textInput.value = "";
+    }).catch((error) => {
+      textHint.textContent = error.message || "文字发送失败";
+    });
+    await conn.queue;
+  }
+
   function connect() {
     const protocol = location.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(protocol + "//" + location.host);
@@ -464,6 +541,7 @@
         if (state.selectedId && !peerById(state.selectedId)) {
           state.selectedId = null;
           targetHint.textContent = "尚未选择接收设备";
+          textHint.textContent = "文字会直接出现在对方页面上";
         }
         leaveRoomBtn.hidden = !state.room;
         roomState.textContent = state.room
@@ -516,6 +594,11 @@
   });
   dropzone.addEventListener("drop", (event) => {
     sendFiles(event.dataTransfer.files);
+  });
+
+  textForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendText();
   });
 
   roomForm.addEventListener("submit", (event) => {

@@ -14,7 +14,7 @@
     <div>
       <p class="eyebrow">同一 WiFi · 不用登录</p>
       <h1>局域网传文件</h1>
-      <p class="lead">手机和电脑打开同一地址，点对方设备就能互传。单次不超过 200MB。</p>
+      <p class="lead">手机和电脑打开同一地址，点对方设备就能互传文件或文字。文件单次不超过 200MB。</p>
     </div>
     <div class="me">
       <label for="deviceName">这台设备</label>
@@ -43,6 +43,26 @@
         <p class="dropzone__sub">支持任意类型，合计不超过 200MB</p>
       </div>
       <p id="targetHint" class="hint">尚未选择接收设备</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>发送文字</h2>
+        <p>先点选一台设备，再粘贴或输入要传的话。对方可以直接复制。</p>
+      </div>
+      <form id="textForm" class="text-send">
+        <textarea id="textInput" maxlength="20000" rows="4" placeholder="例如：一段地址、验证码，或想同步到另一台电脑的话"></textarea>
+        <button type="submit">发送文字</button>
+      </form>
+      <p id="textHint" class="hint">文字会直接出现在对方页面上</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>收到的文字</h2>
+        <p>点「复制」后，就可以粘贴到别处。</p>
+      </div>
+      <ul id="textList" class="texts"></ul>
     </section>
 
     <section class="panel">

@@ -81,12 +81,64 @@ input, button {
   font: inherit;
 }
 
-.me input, .room input {
+.me input, .room input, .text-send textarea {
   width: 100%;
   border: 1px solid var(--line);
   background: #fff;
   border-radius: 12px;
   padding: 10px 12px;
+}
+
+.text-send {
+  display: grid;
+  gap: 10px;
+}
+
+.text-send textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+.text-send button {
+  justify-self: start;
+}
+
+.texts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.text-item, .texts:empty::after {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: #fff;
+  font-family: "Avenir Next", "PingFang SC", sans-serif;
+}
+
+.texts:empty::after {
+  content: "还没有收到文字";
+  display: block;
+  color: var(--muted);
+}
+
+.text-item__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.text-item p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
 }
 
 .state { margin-top: 8px; font-size: 13px; }
