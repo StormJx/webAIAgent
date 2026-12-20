@@ -1,0 +1,19 @@
+本仓库自有代码、页面文案和文档采用 MITNC-1.0，见 LICENSE。
+SPDX 标识：LicenseRef-MITNC-1.0
+
+第三方材料保持其原有权利归属，不因本仓库改用 MITNC-1.0 而被重新授权：
+
+1. ws
+   - 用途：file-share 的 WebSocket 服务依赖
+   - 许可证：MIT
+   - 版权：Copyright (c) 2011 Einar Otto Stangvik，Copyright (c) 2013 Arnout Kazemier and contributors，Copyright (c) 2016 Luigi Pinca and contributors
+   - 全文见 THIRD_PARTY_NOTICES.md
+   - 该依赖通过 npm 安装，不把 node_modules 提交进仓库
+
+2. Meta / WhatsApp 官方文档
+   - public/data.js 中的展示问答是本仓库自己的中文整理，并附官方文档链接
+   - Meta 官方文档原文仍归 Meta 所有，本仓库不对其重新授权
+
+3. 飞书公开添加机器人链接
+   - 页面使用飞书官方公开协议 applink.feishu.cn
+   - 该协议本身不属于本仓库作品
