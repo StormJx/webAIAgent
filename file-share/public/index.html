@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c3d36" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>局域网传文件</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231c3d36'/><path d='M18 34h20l-6-6m6 6-6 6' stroke='%23f4efe4' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M46 22v20' stroke='%23e2b15a' stroke-width='4' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">同一 WiFi · 不用登录</p>
+      <h1>局域网传文件</h1>
+      <p class="lead">手机和电脑打开同一地址，点对方设备就能互传。单次不超过 200MB。</p>
+    </div>
+    <div class="me">
+      <label for="deviceName">这台设备</label>
+      <input id="deviceName" maxlength="24" autocomplete="off" />
+      <p id="connState" class="state">正在连接…</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel__head">
+        <h2>附近的设备</h2>
+        <p id="peerHint">打开另一台设备上的同一页面后，会出现在这里。</p>
+      </div>
+      <div id="peerList" class="peers" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>发送文件</h2>
+        <p>先点选一台设备，再选择文件。对方确认后开始传输。</p>
+      </div>
+      <div id="dropzone" class="dropzone">
+        <input id="fileInput" type="file" multiple hidden />
+        <p class="dropzone__title">把文件拖到这里，或点此选择</p>
+        <p class="dropzone__sub">支持任意类型，合计不超过 200MB</p>
+      </div>
+      <p id="targetHint" class="hint">尚未选择接收设备</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>传输记录</h2>
+        <p>传输过程中请保持双方页面打开。</p>
+      </div>
+      <ul id="transferList" class="transfers"></ul>
+    </section>
+
+    <section class="panel panel--quiet">
+      <div class="panel__head">
+        <h2>看不到对方？</h2>
+        <p>有的访客网络会隔离设备。这时两边输入同一个房间码即可。</p>
+      </div>
+      <form id="roomForm" class="room">
+        <input id="roomInput" maxlength="8" placeholder="例如 A7K2" autocomplete="off" />
+        <button type="submit">加入房间</button>
+        <button type="button" id="leaveRoom" class="ghost" hidden>离开房间</button>
+      </form>
+      <p id="roomState" class="hint">当前按同一网络自动发现设备</p>
+    </section>
+  </main>
+
+  <dialog id="incomingDialog">
+    <form method="dialog" class="dialog">
+      <h2>收到文件</h2>
+      <p id="incomingText"></p>
+      <div class="dialog__actions">
+        <button value="reject" class="ghost">拒绝</button>
+        <button value="accept" id="acceptBtn">接收</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
